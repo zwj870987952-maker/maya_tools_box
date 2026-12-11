@@ -15,7 +15,7 @@ Complete unmodified skeleton creation/parenting/orientation/alignment/selection/
 - 领域：[[knowledge/_generated/领域/rigging|角色绑定与变形]]
 - 状态：已注册，可通过统一 API 调用
 - 主实现：[查看源码](../../../maya_toolkit/tools/joint_optimal_pro_v4_1/tool.py)
-- 代码文件：5 个，约 173.9 KiB
+- 代码文件：5 个，约 174.2 KiB
 
 ## API 参数
 

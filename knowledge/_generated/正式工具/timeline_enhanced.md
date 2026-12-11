@@ -15,7 +15,7 @@ Manage colored timeline planning blocks independently of scene animation keys. C
 - 领域：[[knowledge/_generated/领域/animation|动画与动作]]
 - 状态：已注册，可通过统一 API 调用
 - 主实现：[查看源码](../../../maya_toolkit/tools/timeline_enhanced/tool.py)
-- 代码文件：6 个，约 64.7 KiB
+- 代码文件：6 个，约 66.2 KiB
 
 ## API 参数
 

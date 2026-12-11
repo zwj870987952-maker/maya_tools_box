@@ -15,7 +15,7 @@ registered: true
 - 领域：[[knowledge/_generated/领域/animation|动画与动作]]
 - 状态：已注册，可通过统一 API 调用
 - 主实现：[查看源码](../../../maya_toolkit/tools/anim_layer_v4_0/tool.py)
-- 代码文件：8 个，约 311.9 KiB
+- 代码文件：8 个，约 312.0 KiB
 
 ## API 参数
 

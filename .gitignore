@@ -19,3 +19,6 @@ Maya_FBX_Asset_Diff_and_Sync_Tool_v*/
 # Local licensed ADV installation. Metadata and adapter remain versioned.
 tools_closed_source_pool/02_rigging_hierarchy/advanced_skeleton_v6_640/vendor/
 Thumbs.db
+
+# Local BendShow commercial payload; metadata/adapter only are versioned.
+tools_closed_source_pool/01_animation/bend_show_banshou2/vendor/

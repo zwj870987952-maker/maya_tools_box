@@ -15,7 +15,7 @@ Complete mark/foot/animated locator, world pose, one/more step, align and animat
 - 领域：[[knowledge/_generated/领域/rigging|角色绑定与变形]]
 - 状态：已注册，可通过统一 API 调用
 - 主实现：[查看源码](../../../maya_toolkit/tools/relationship_tools_v19/tool.py)
-- 代码文件：6 个，约 73.9 KiB
+- 代码文件：6 个，约 75.3 KiB
 
 ## API 参数
 

@@ -15,7 +15,7 @@ Original persp ResetTransformations respecting rotation/scale preferences, then 
 - 领域：[[knowledge/_generated/领域/modeling_surfacing|模型与材质]]
 - 状态：已注册，可通过统一 API 调用
 - 主实现：[查看源码](../../../maya_toolkit/tools/camera_f_fix/tool.py)
-- 代码文件：5 个，约 7.2 KiB
+- 代码文件：5 个，约 7.3 KiB
 
 ## API 参数
 

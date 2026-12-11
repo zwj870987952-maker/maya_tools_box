@@ -13,7 +13,7 @@ api_ready: false
 
 - 分类：[[knowledge/_generated/待整理分类/01_animation|01_animation]]
 - 源目录：01_animation/stagger_offset
-- 代码文件：8 个，约 18.3 KiB
+- 代码文件：8 个，约 18.4 KiB
 - 原清单登记：否，尚需核对名称与描述
 - 主入口：[查看源码](../../../tools_staging_pool/01_animation/stagger_offset/release_candidate/launch_candidate.py)
 

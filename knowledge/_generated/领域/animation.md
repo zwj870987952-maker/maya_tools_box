@@ -20,6 +20,7 @@ domain: "animation"
 - [[knowledge/_generated/正式工具/animation_retarget|动画重定向]]
 - [[knowledge/_generated/正式工具/animirror_v2_0|AniMirror 动画镜像]]
 - [[knowledge/_generated/正式工具/back2origin_v05_gaiv3|Back2Origin 根运动转换]]
+- [[knowledge/_generated/正式工具/bend_show_banshou2|Bend Show 扳手（本地版）]]
 - [[knowledge/_generated/正式工具/bh_aim_tools_v1_1|bh_aimTools 定位器朝向]]
 - [[knowledge/_generated/正式工具/bh_local_nudge|bh_localNudge 局部属性微调]]
 - [[knowledge/_generated/正式工具/bh_speedlines|bh_speedLines 速度线]]

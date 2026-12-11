@@ -15,7 +15,7 @@ Complete five-mode original Tweener API2 algorithm, animation-layer choice, curv
 - 领域：[[knowledge/_generated/领域/animation|动画与动作]]
 - 状态：已注册，可通过统一 API 调用
 - 主实现：[查看源码](../../../maya_toolkit/tools/tweener_v1_0_2/tool.py)
-- 代码文件：15 个，约 106.9 KiB
+- 代码文件：15 个，约 110.0 KiB
 
 ## API 参数
 

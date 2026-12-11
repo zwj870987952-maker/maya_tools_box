@@ -15,7 +15,7 @@ Ordered tasks merge source joint weights into target across explicit or source-l
 - 领域：[[knowledge/_generated/领域/rigging|角色绑定与变形]]
 - 状态：已注册，可通过统一 API 调用
 - 主实现：[查看源码](../../../maya_toolkit/tools/skin_weight_transfer/tool.py)
-- 代码文件：6 个，约 24.7 KiB
+- 代码文件：6 个，约 25.2 KiB
 
 ## API 参数
 

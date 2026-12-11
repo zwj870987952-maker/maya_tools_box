@@ -15,7 +15,7 @@ registered: true
 - 领域：[[knowledge/_generated/领域/animation|动画与动作]]
 - 状态：已注册，可通过统一 API 调用
 - 主实现：[查看源码](../../../maya_toolkit/tools/jop_retarget_anim/tool.py)
-- 代码文件：8 个，约 44.5 KiB
+- 代码文件：8 个，约 45.1 KiB
 
 ## API 参数
 

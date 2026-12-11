@@ -28,6 +28,7 @@ module: "base_tool"
 - [[knowledge/_generated/正式工具/base_overrig_v9_0|Base OverRig 9.0]]
 - [[knowledge/_generated/正式工具/batch_skin_bind|批量绑骨头 / 生成代理]]
 - [[knowledge/_generated/正式工具/bb_tools|BB Tools 完整套件]]
+- [[knowledge/_generated/正式工具/bend_show_banshou2|Bend Show 扳手（本地版）]]
 - [[knowledge/_generated/正式工具/bh_aim_tools_v1_1|bh_aimTools 定位器朝向]]
 - [[knowledge/_generated/正式工具/bh_local_nudge|bh_localNudge 局部属性微调]]
 - [[knowledge/_generated/正式工具/bh_speedlines|bh_speedLines 速度线]]

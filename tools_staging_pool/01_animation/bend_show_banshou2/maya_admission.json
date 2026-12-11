@@ -1,0 +1,21 @@
+{
+  "installed_handle": "b2Wrench1",
+  "controls_linked": 1,
+  "keyable_attrs": [
+    "rotateX",
+    "rotateY",
+    "rotateZ",
+    "orientationSpace",
+    "bend_fb",
+    "bend_side",
+    "s_fb",
+    "s_side",
+    "twist",
+    "twist_distribution"
+  ],
+  "solver_types": [
+    "banshou2R28SC"
+  ],
+  "install_ok": true,
+  "scene_nodes_restored": true
+}

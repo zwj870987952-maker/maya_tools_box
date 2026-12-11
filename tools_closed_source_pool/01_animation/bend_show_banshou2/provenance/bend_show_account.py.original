@@ -1,0 +1,184 @@
+# -*- coding: utf-8 -*-
+"""Shared-account activation for the Maya release."""
+
+import base64
+from dataclasses import dataclass
+from http.client import HTTPException
+import json
+from pathlib import Path
+import socket
+from time import monotonic, time
+from urllib.error import HTTPError
+from urllib.parse import urlsplit
+from urllib.request import Request, build_opener, HTTPRedirectHandler
+
+from bend_show_device import DeviceKey
+from bend_show_license import MAX_SECONDS, LicenseError, LicenseStore, RENEW_CONTEXT, native_session_valid
+
+
+class LoginError(Exception):
+    def __init__(self, message, code=None):
+        super().__init__(message)
+        self.code = code
+
+
+MESSAGES = {
+    'invalid_password_login': '账号或密码不正确。',
+    'purchase_required': '这个账号还没有开通授权，请通过「购买与激活」中的微信联系。',
+    'device_limit': '已绑定两台电脑，请通过「购买与激活」中的微信联系换绑。',
+    'auth_rate_limit': '尝试次数过多，请稍后再登录。',
+    'binding_unavailable': '这台电脑的绑定已解除。请重新激活或在微信联系。',
+}
+
+
+class NoRedirect(HTTPRedirectHandler):
+    def redirect_request(self, *_):
+        return None
+
+
+def settings():
+    try:
+        return json.loads(Path(__file__).with_name('bend_show_site.json').read_text(encoding='utf-8'))
+    except FileNotFoundError:
+        return {}
+
+
+def service_url():
+    config = settings()
+    if config.get('offline_only') is True:
+        raise LoginError('此安装包使用授权文件激活，请在「购买与激活」页导入文件。')
+    url = config.get('account_url') or config.get('buyer_url')
+    if not url:
+        raise LoginError('缺少账号服务配置，请重新安装正式包。')
+    return url
+
+
+def license_store(*, key_name=None):
+    config = settings()
+    trust = config.get('license_key')
+    if not trust:
+        return None
+    if config.get('offline_only') is True:
+        return LicenseStore(trust,key_name=key_name,max_days=config.get('max_offline_days',MAX_SECONDS//86400),
+                            allow_permanent=config.get('permanent_offline') is True)
+    return LicenseStore(trust,key_name=key_name)
+
+
+def _api_root(url):
+    address = urlsplit(url)
+    if (address.username or address.password or not address.hostname or address.query or address.fragment
+            or not (address.scheme == 'https' or (address.scheme == 'http' and address.hostname == '127.0.0.1'))):
+        raise LoginError('账号服务地址无效。')
+    return '{}://{}'.format(address.scheme, address.netloc)
+
+
+def _request(root, path, payload, token=None):
+    headers = {'Content-Type': 'application/json'}
+    if token:
+        headers['Authorization'] = 'Bearer ' + token
+    req = Request(root + '/api/plugin/' + path, json.dumps(payload).encode('utf-8'), headers, method='POST')
+    try:
+        with build_opener(NoRedirect()).open(req, timeout=8) as response:
+            return json.loads(response.read(8_192))
+    except HTTPError as error:
+        with error:
+            try:
+                code = json.loads(error.read(8_192)).get('error')
+            except (OSError, HTTPException, ValueError, AttributeError):
+                code = ''
+        raise LoginError(MESSAGES.get(code, '账号服务暂时无法处理此操作。'), code) from error
+    except (OSError, HTTPException, ValueError) as error:
+        raise LoginError('暂时连不上账号服务，请检查网络后重试。') from error
+
+
+def _encode(raw):
+    return base64.urlsafe_b64encode(raw).decode('ascii').rstrip('=')
+
+
+@dataclass
+class Login:
+    account: str
+    deadline: float
+    binding_id: int = None
+    expires_at: int = None
+    offline: bool = False
+
+    def active(self):
+        return (monotonic() < self.deadline and (self.expires_at is None or time() < self.expires_at)
+                and native_session_valid(self.binding_id))
+
+    @classmethod
+    def from_license(cls, account, claims, *, offline):
+        if claims['exp'] == 0:
+            return cls(account, float('inf'), claims['binding_id'], None, offline)
+        return cls(account, monotonic() + max(0, claims['exp'] - time()), claims['binding_id'], claims['exp'], offline)
+
+
+current_login = None
+_restored = False
+
+
+def restore():
+    global current_login, _restored
+    if _restored:
+        return current_login
+    _restored = True
+    try:
+        store = license_store()
+        if store:
+            name, claims, offline = store.load()
+            current_login = Login.from_license(name, claims, offline=offline)
+    except (OSError, ValueError, LicenseError):
+        pass
+    return current_login
+
+
+def import_offline(path):
+    store = license_store()
+    if store is None:
+        raise LicenseError('untrusted_license')
+    return Login.from_license('此电脑', store.import_file(path), offline=True)
+
+
+def request_renewal(login):
+    root = _api_root(service_url())
+    store = license_store()
+    with DeviceKey(store.key_name) as key:
+        body = {'binding_id': login.binding_id, 'public_key': _encode(key.public_key())}
+        challenge = _request(root, 'renew/challenge', body)['challenge']
+        signature = key.sign(RENEW_CONTEXT + challenge.encode('ascii'))
+        response = _request(root, 'renew/lease', dict(body, challenge=challenge, signature=_encode(signature)))
+    return response['license']
+
+
+def accept_renewal(login, token):
+    claims = license_store().save(token, login.account, binding=login.binding_id)
+    return Login.from_license(login.account, claims, offline=False)
+
+
+def authenticate(account, password, url, key_name=None):
+    if settings().get('offline_only') is True:
+        raise LoginError('此安装包使用授权文件激活，请在「购买与激活」页导入文件。')
+    account = account.strip().lower()
+    root = _api_root(url)
+    response = _request(root, 'login', {'account': account, 'password': password})
+    token = response['token']
+    try:
+        if not response['paid']:
+            raise LoginError(MESSAGES['purchase_required'])
+        with (DeviceKey(key_name) if key_name else DeviceKey()) as key:
+            challenge = _request(root, 'device/challenge', {
+                'public_key': _encode(key.public_key()), 'device_name': socket.gethostname()[:80],
+            }, token)['challenge']
+            signature = key.sign(b'banshou2-device-activation-v1\0' + challenge.encode('ascii'))
+            lease = _request(root, 'device/lease', {'challenge': challenge, 'signature': _encode(signature)}, token)
+        store = license_store(key_name=key_name)
+        if store:
+            claims = store.save(lease['license'], account)
+            return Login.from_license(account, claims, offline=False)
+        return Login(account, monotonic() + 3600)
+    finally:
+        try:
+            _request(root, 'logout', {}, token)
+        except LoginError:
+            pass

@@ -15,7 +15,7 @@ registered: true
 - 领域：[[knowledge/_generated/领域/animation|动画与动作]]
 - 状态：已注册，可通过统一 API 调用
 - 主实现：[查看源码](../../../maya_toolkit/tools/lock_to_world/tool.py)
-- 代码文件：8 个，约 34.6 KiB
+- 代码文件：8 个，约 35.0 KiB
 
 ## API 参数
 

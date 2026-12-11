@@ -15,7 +15,7 @@ Pavel Barnev 动画镜像系统：创建、连接、错帧重算、烘焙及删�
 - 领域：[[knowledge/_generated/领域/animation|动画与动作]]
 - 状态：已注册，可通过统一 API 调用
 - 主实现：[查看源码](../../../maya_toolkit/tools/anim_mirror_helper_v1_1/tool.py)
-- 代码文件：7 个，约 91.6 KiB
+- 代码文件：7 个，约 91.8 KiB
 
 ## API 参数
 

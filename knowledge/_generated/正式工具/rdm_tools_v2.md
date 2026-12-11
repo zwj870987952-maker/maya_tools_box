@@ -15,7 +15,7 @@ Complete original AutoRig, facial, skin, curve, picker and rigging toolbox with 
 - 领域：[[knowledge/_generated/领域/rigging|角色绑定与变形]]
 - 状态：已注册，可通过统一 API 调用
 - 主实现：[查看源码](../../../maya_toolkit/tools/rdm_tools_v2/tool.py)
-- 代码文件：99 个，约 417.6 KiB
+- 代码文件：99 个，约 424.0 KiB
 
 ## API 参数
 

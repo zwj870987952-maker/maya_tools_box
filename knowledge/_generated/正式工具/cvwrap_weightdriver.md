@@ -15,7 +15,7 @@ Complete supplied third-party cvWrap/weightDriver/mGear suite, with accurate nat
 - 领域：[[knowledge/_generated/领域/modeling_surfacing|模型与材质]]
 - 状态：已注册，可通过统一 API 调用
 - 主实现：[查看源码](../../../maya_toolkit/tools/cvwrap_weightdriver/tool.py)
-- 代码文件：378 个，约 6913.5 KiB
+- 代码文件：378 个，约 7069.8 KiB
 
 ## API 参数
 

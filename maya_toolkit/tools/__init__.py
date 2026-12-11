@@ -6,6 +6,7 @@ from __future__ import absolute_import, division, print_function
 
 from ..framework.registry import ToolRegistry
 
+from .bend_show_banshou2 import BendShowTool
 from .namespace_clean import NamespaceCleanTool
 from .euler_winding import EulerWindingTool
 from .weights_copy import WeightsCopyTool
@@ -82,6 +83,7 @@ from .cvwrap_weightdriver import CvWrapWeightDriverTool
 
 # 统一自动注册内置工具
 ALL_TOOL_CLASSES = [
+    BendShowTool,
     NamespaceCleanTool,
     EulerWindingTool,
     WeightsCopyTool,

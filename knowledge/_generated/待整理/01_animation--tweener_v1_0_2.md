@@ -13,7 +13,7 @@ api_ready: false
 
 - 分类：[[knowledge/_generated/待整理分类/01_animation|01_animation]]
 - 源目录：01_animation/tweener_v1_0_2
-- 代码文件：30 个，约 217.2 KiB
+- 代码文件：30 个，约 220.2 KiB
 - 原清单登记：否，尚需核对名称与描述
 - 主入口：[查看源码](../../../tools_staging_pool/01_animation/tweener_v1_0_2/mods/__init__.py)
 

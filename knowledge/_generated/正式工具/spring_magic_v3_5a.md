@@ -15,7 +15,7 @@ Complete spring/twist/tension/inertia/extension, capsule/plane/wind collision, l
 - 领域：[[knowledge/_generated/领域/animation|动画与动作]]
 - 状态：已注册，可通过统一 API 调用
 - 主实现：[查看源码](../../../maya_toolkit/tools/spring_magic_v3_5a/tool.py)
-- 代码文件：12 个，约 90.6 KiB
+- 代码文件：12 个，约 92.9 KiB
 
 ## API 参数
 

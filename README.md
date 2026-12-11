@@ -180,3 +180,7 @@ maya_tools_box/
 - 新工具的 API、知识说明与代码模板。
 
 ---
+
+## 本地外部套件：Bend Show 扳手
+
+新增动画入口 `bend_show_banshou2`（inventory/status/open_ui），FK 安装、弯曲、打键及回卷已在 Maya 2025 直验；完整业务范围仍以[说明](docs/tools/bend_show_banshou2.md)为准。[拆解和已有工具对比](docs/tools/bend_show_comparison.md)。商业原载荷及本地修改仅存于 Git 忽略目录，不随项目克隆发布。

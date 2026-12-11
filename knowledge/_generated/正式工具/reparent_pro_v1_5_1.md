@@ -15,7 +15,7 @@ Complete original locator/relative/manual pivot/freeze/FK to IK workflows, scope
 - 领域：[[knowledge/_generated/领域/rigging|角色绑定与变形]]
 - 状态：已注册，可通过统一 API 调用
 - 主实现：[查看源码](../../../maya_toolkit/tools/reparent_pro_v1_5_1/tool.py)
-- 代码文件：7 个，约 126.2 KiB
+- 代码文件：7 个，约 128.0 KiB
 
 ## API 参数
 

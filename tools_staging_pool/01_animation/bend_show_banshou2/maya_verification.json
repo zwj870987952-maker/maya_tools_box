@@ -1,0 +1,27 @@
+{
+  "maya": "2025",
+  "dry_run_read_only": true,
+  "bridge": {
+    "payload": "E:\\GitHub\\maya_tools_box\\tools_closed_source_pool\\01_animation\\bend_show_banshou2\\vendor",
+    "runtime_package": "C:\\Users\\zwj87\\Documents\\maya\\Banshou2\\packages\\a5c940dab7df826643bf8324-direct-ax3zzyr4",
+    "reused_existing_session": true,
+    "version": "2025",
+    "checked_files": 326,
+    "mode": "local_modified_not_vendor_license",
+    "panel": "banshou2AnimatorPanel",
+    "active": true
+  },
+  "tabs_enabled": {
+    "安装": true,
+    "选择集": true,
+    "造型": true,
+    "实时解算": true,
+    "交接": true,
+    "购买与激活": true
+  },
+  "bend_displacement": 0.5593054193912849,
+  "key_written": true,
+  "curl_finite": true,
+  "segment_length_error": 2.220446049250313e-16,
+  "scene_restored": true
+}

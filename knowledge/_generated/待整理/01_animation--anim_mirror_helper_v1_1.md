@@ -13,7 +13,7 @@ api_ready: false
 
 - 分类：[[knowledge/_generated/待整理分类/01_animation|01_animation]]
 - 源目录：01_animation/anim_mirror_helper_v1_1
-- 代码文件：12 个，约 175.1 KiB
+- 代码文件：12 个，约 175.4 KiB
 - 原清单登记：否，尚需核对名称与描述
 - 主入口：[查看源码](../../../tools_staging_pool/01_animation/anim_mirror_helper_v1_1/Anim_Mirror_Helper_v1_1_studio_lic/Drag_and_Drop_to_install.mel)
 

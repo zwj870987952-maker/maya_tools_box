@@ -15,7 +15,7 @@ registered: true
 - 领域：[[knowledge/_generated/领域/animation|动画与动作]]
 - 状态：已注册，可通过统一 API 调用
 - 主实现：[查看源码](../../../maya_toolkit/tools/bh_speedlines/tool.py)
-- 代码文件：9 个，约 73.2 KiB
+- 代码文件：9 个，约 74.2 KiB
 
 ## API 参数
 

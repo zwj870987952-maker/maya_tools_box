@@ -15,7 +15,7 @@ Original animation stagger resampling: boundary keys, alternating offset/normal 
 - 领域：[[knowledge/_generated/领域/animation|动画与动作]]
 - 状态：已注册，可通过统一 API 调用
 - 主实现：[查看源码](../../../maya_toolkit/tools/stagger_gui/tool.py)
-- 代码文件：4 个，约 13.0 KiB
+- 代码文件：4 个，约 13.3 KiB
 
 ## API 参数
 

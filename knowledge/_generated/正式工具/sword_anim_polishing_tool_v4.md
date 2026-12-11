@@ -15,7 +15,7 @@ Complete licensed weapon Parent In/Aim/Sword/Reverse/Arc Polish and bake suite, 
 - 领域：[[knowledge/_generated/领域/animation|动画与动作]]
 - 状态：已注册，可通过统一 API 调用
 - 主实现：[查看源码](../../../maya_toolkit/tools/sword_anim_polishing_tool_v4/tool.py)
-- 代码文件：11 个，约 112.2 KiB
+- 代码文件：11 个，约 112.9 KiB
 
 ## API 参数
 
